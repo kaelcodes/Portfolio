@@ -116,3 +116,27 @@ footer{color:#7188a9}
   .cosmic-orbit,.id-scan{animation:none!important}
   .id-card{transition:none!important}
 }
+
+
+/* Floating controls: keep the terminal launcher beside, not beneath,
+   Developer Mode. Both remain independently clickable. */
+#termTrigger{
+  right:100px;
+  bottom:20px;
+  z-index:201;
+}
+.dev-btn{
+  right:20px;
+  bottom:20px;
+  z-index:202;
+}
+@media(max-width:600px){
+  #termTrigger{
+    right:92px;
+    bottom:16px;
+  }
+  .dev-btn{
+    right:16px;
+    bottom:16px;
+  }
+}
