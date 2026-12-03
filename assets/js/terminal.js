@@ -549,3 +549,138 @@
   }
 
 })();
+
+
+/* ==========================================================
+   COSMIC PORTFOLIO — 3D hero + ambient starfield experiment
+   Kept in the existing script so all original terminal logic
+   remains loaded exactly as before.
+   ========================================================== */
+(function () {
+  'use strict';
+
+  function startCosmicPortfolio() {
+    if (document.getElementById('cosmicCanvas')) return;
+
+    var stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = 'assets/css/cosmic-redesign.css';
+    document.head.appendChild(stylesheet);
+
+    var home = document.getElementById('home');
+    var name = home && home.querySelector('.home-name');
+    var intro = home && home.querySelector('.hero-section');
+    var eyebrow = home && home.querySelector(':scope > .eyebrow');
+    var links = home && home.querySelector(':scope > .home-links');
+    if (!home || !name || !intro || !links) return;
+
+    var canvas = document.createElement('canvas');
+    canvas.id = 'cosmicCanvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.prepend(canvas);
+
+    var hero = document.createElement('div');
+    hero.className = 'cosmic-hero';
+    var copy = document.createElement('div');
+    copy.className = 'cosmic-copy';
+    var stage = document.createElement('div');
+    stage.className = 'cosmic-stage';
+    stage.setAttribute('aria-label', 'Interactive 3D developer identity card');
+
+    var orbit = document.createElement('div');
+    orbit.className = 'cosmic-orbit';
+    var lanyard = document.createElement('div');
+    lanyard.className = 'id-lanyard';
+    var card = document.createElement('article');
+    card.className = 'id-card';
+    card.innerHTML =
+      '<div class="id-card-top"><span>KAEL / DEVELOPER ID</span><i class="id-chip"></i></div>' +
+      '<div class="id-portrait"><span class="id-monogram">KB</span><i class="id-scan"></i></div>' +
+      '<h2 class="id-card-name">Karl Burgos</h2>' +
+      '<p class="id-card-role">Full-Stack &amp; AI Engineer</p>' +
+      '<div class="id-card-meta"><span>Location<br><strong>Tuguegarao, PH</strong></span><span>Class<br><strong>2027 / BSIT</strong></span></div>';
+    var hint = document.createElement('p');
+    hint.className = 'cosmic-hint';
+    hint.textContent = 'Move your cursor to interact';
+
+    if (eyebrow) copy.appendChild(eyebrow);
+    copy.appendChild(name);
+    copy.appendChild(intro);
+    copy.appendChild(links);
+    stage.appendChild(orbit);
+    stage.appendChild(lanyard);
+    stage.appendChild(card);
+    stage.appendChild(hint);
+    hero.appendChild(copy);
+    hero.appendChild(stage);
+    home.insertBefore(hero, home.firstChild);
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ctx = canvas.getContext('2d');
+    var stars = [];
+    var pointer = { x: 0, y: 0 };
+    var width = 0, height = 0, frame = 0;
+
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.7);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars = Array.from({ length: Math.min(150, Math.floor(width * height / 8500)) }, function () {
+        return { x: Math.random() * width, y: Math.random() * height, r: Math.random() * 1.25 + .2, a: Math.random() * .55 + .15, p: Math.random() * Math.PI * 2 };
+      });
+      if (reduced) draw(0);
+    }
+
+    function draw(time) {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+      stars.forEach(function (star) {
+        var twinkle = reduced ? 1 : .72 + Math.sin(time * .0007 + star.p) * .25;
+        var x = star.x + pointer.x * star.r * 2.2;
+        var y = star.y + pointer.y * star.r * 2.2;
+        ctx.beginPath();
+        ctx.arc(x, y, star.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(185,220,255,' + (star.a * twinkle) + ')';
+        ctx.fill();
+      });
+      if (!reduced) frame = requestAnimationFrame(draw);
+    }
+
+    function moveCard(event) {
+      if (reduced || !card) return;
+      var rect = stage.getBoundingClientRect();
+      var x = (event.clientX - rect.left) / rect.width - .5;
+      var y = (event.clientY - rect.top) / rect.height - .5;
+      card.style.transform = 'rotateY(' + (-13 + x * 24) + 'deg) rotateX(' + (5 - y * 20) + 'deg) translateZ(12px)';
+      pointer.x = x;
+      pointer.y = y;
+    }
+    function resetCard() {
+      card.style.transform = '';
+      pointer.x = 0;
+      pointer.y = 0;
+    }
+
+    stage.addEventListener('pointermove', moveCard);
+    stage.addEventListener('pointerleave', resetCard);
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    if (!reduced && ctx) frame = requestAnimationFrame(draw);
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && frame) cancelAnimationFrame(frame);
+      else if (!document.hidden && !reduced && ctx) frame = requestAnimationFrame(draw);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startCosmicPortfolio, { once: true });
+  } else {
+    startCosmicPortfolio();
+  }
+})();
