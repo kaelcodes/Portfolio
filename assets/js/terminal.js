@@ -595,10 +595,14 @@
     card.className = 'id-card';
     card.innerHTML =
       '<div class="id-card-top"><span>KAEL / DEVELOPER ID</span><i class="id-chip"></i></div>' +
-      '<div class="id-portrait"><img class="id-portrait-photo" src="assets/images/karl-burgos-portrait.webp" alt="Karl Burgos" fetchpriority="high"><i class="id-scan"></i></div>' +
+      '<div class="id-portrait"><span class="id-monogram" aria-hidden="true">KB</span><img class="id-portrait-photo" src="assets/images/karl-burgos-holographic.webp" alt="Portrait of Karl Burgos" fetchpriority="high"><i class="id-scan"></i></div>' +
       '<h2 class="id-card-name">Karl Burgos</h2>' +
       '<p class="id-card-role">Full-Stack &amp; AI Engineer</p>' +
       '<div class="id-card-meta"><span>Location<br><strong>Tuguegarao, PH</strong></span><span>Class<br><strong>2027 / BSIT</strong></span></div>';
+    var portraitImage = card.querySelector('.id-portrait-photo');
+    portraitImage.addEventListener('error', function () {
+      portraitImage.parentElement.classList.add('is-fallback');
+    });
     var hint = document.createElement('p');
     hint.className = 'cosmic-hint';
     hint.textContent = 'Move your cursor to interact';

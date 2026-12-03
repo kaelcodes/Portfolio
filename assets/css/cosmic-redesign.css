@@ -58,14 +58,17 @@ section{border-color:rgba(145,190,255,.12)}
   box-shadow:0 35px 90px rgba(0,0,0,.55),0 0 55px rgba(76,150,255,.13),inset 0 1px rgba(255,255,255,.16);
   transform:rotateY(-13deg) rotateX(5deg);transform-style:preserve-3d;transition:transform .18s ease-out;will-change:transform
 }
-.id-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(180,212,255,.14);border-radius:14px;pointer-events:none}
+.id-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(180,212,255,.08);border-radius:14px;pointer-events:none;opacity:.55}
 .id-card-top{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 15px;color:#9eb8dc;font:600 .61rem 'IBM Plex Mono',monospace;letter-spacing:.13em;text-transform:uppercase}
 .id-chip{width:9px;height:9px;border-radius:50%;background:#67e8f9;box-shadow:0 0 14px #67e8f9}
-.id-portrait{height:205px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:12px;background:radial-gradient(circle at 50% 35%,rgba(103,232,249,.2),transparent 48%),linear-gradient(145deg,#152b4d,#10172d 70%);border:1px solid rgba(159,197,255,.16)}
-.id-portrait-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;border-radius:11px;z-index:1}
-.id-scan{z-index:2}
-.id-monogram{font:800 6rem 'Inter',sans-serif;letter-spacing:-.12em;color:transparent;background:linear-gradient(145deg,#e9f8ff,#70dff3 55%,#8d9cff);-webkit-background-clip:text;background-clip:text;text-shadow:0 10px 35px rgba(77,206,244,.1)}
-.id-scan{position:absolute;left:0;right:0;top:0;height:1px;background:#72e6ff;box-shadow:0 0 14px 2px rgba(103,232,249,.55);animation:id-scan 4s ease-in-out infinite}
+.id-portrait{height:205px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse at 50% 42%,rgba(67,190,255,.22),transparent 58%),linear-gradient(155deg,#132b4b,#0c172d 72%);border:1px solid rgba(159,197,255,.2);isolation:isolate}
+.id-portrait-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;border-radius:11px;z-index:1;filter:saturate(.82) contrast(1.06) brightness(.96) drop-shadow(0 0 13px rgba(91,213,255,.24));opacity:.96}
+.id-portrait:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(112deg,rgba(180,238,255,.10) 0%,transparent 26%,rgba(56,188,255,.07) 54%,transparent 78%),linear-gradient(0deg,rgba(10,25,49,.28),transparent 42%);mix-blend-mode:screen}
+.id-portrait.is-fallback .id-portrait-photo{display:none}
+.id-portrait.is-fallback .id-monogram{display:block}
+.id-scan{z-index:3;pointer-events:none}
+.id-monogram{display:none;font:800 6rem 'Inter',sans-serif;letter-spacing:-.12em;color:transparent;background:linear-gradient(145deg,#e9f8ff,#70dff3 55%,#8d9cff);-webkit-background-clip:text;background-clip:text;text-shadow:0 10px 35px rgba(77,206,244,.1)}
+.id-scan{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(114,230,255,.95) 18%,#d8fbff 50%,rgba(114,230,255,.95) 82%,transparent);box-shadow:0 0 12px 2px rgba(103,232,249,.48);animation:id-scan 5.5s ease-in-out infinite}
 @keyframes id-scan{0%,100%{top:8%}50%{top:92%}}
 .id-card-name{font:700 1.35rem 'Inter',sans-serif;letter-spacing:-.04em;margin:17px 5px 3px;color:#f3f8ff}
 .id-card-role{font:500 .65rem 'IBM Plex Mono',monospace;color:#82dff1;letter-spacing:.08em;text-transform:uppercase;margin:0 5px}
