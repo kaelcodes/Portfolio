@@ -1,0 +1,181 @@
+/* AIAssistant — CSS Module
+   Mobile-first conversational AI chat layout.
+   Uses global CSS variables from src/styles.css for consistency. */
+
+/* ── Outer wrapper ───────────────────────────────────────────────────────── */
+.chatWrapper {
+  display: flex;
+  flex-direction: column;
+  /* Fill available height inside the .container section.
+     The header (~53px) + nav (~43px) + signed-in row (~40px) + gap padding
+     are accounted for with min-height on the shell; we just need flex to work. */
+  height: calc(100dvh - 180px);
+  min-height: 300px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+/* ── Scrollable message history ──────────────────────────────────────────── */
+.messageList {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ── Empty / placeholder ─────────────────────────────────────────────────── */
+.emptyHint {
+  margin: auto;
+  text-align: center;
+  color: var(--text-subtle);
+  font-size: 14px;
+  padding: var(--space-5);
+}
+
+/* ── Message bubbles ─────────────────────────────────────────────────────── */
+.messageBubble {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.bubbleUser {
+  align-self: flex-end;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+.bubbleAssistant {
+  align-self: flex-start;
+  background: #f2f4f7;
+  color: var(--text);
+  border-bottom-left-radius: var(--radius-sm);
+}
+
+/* ── Typing indicator (loading state) ───────────────────────────────────── */
+.typingIndicator {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 14px;
+  background: #f2f4f7;
+  border-radius: var(--radius-md);
+  border-bottom-left-radius: var(--radius-sm);
+}
+
+.typingDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-subtle);
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+
+.typingDot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typingDot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30%           { transform: translateY(-5px); }
+}
+
+/* ── Error banner ────────────────────────────────────────────────────────── */
+.errorBanner {
+  margin: 0 var(--space-4) var(--space-2);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  color: var(--danger);
+  font-size: 13px;
+}
+
+/* ── Input row ───────────────────────────────────────────────────────────── */
+.inputRow {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  /* Keep input above the mobile keyboard when it appears. */
+  padding-bottom: max(var(--space-3), env(safe-area-inset-bottom));
+}
+
+.textInput {
+  flex: 1;
+  min-height: 44px;
+  max-height: 120px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--surface);
+  resize: none;
+  overflow-y: auto;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.textInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.textInput:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sendButton {
+  flex-shrink: 0;
+  min-height: 44px;
+  min-width: 64px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  transition: filter 0.15s ease, transform 0.05s ease;
+}
+
+.sendButton:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+.sendButton:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.sendButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── Focus visibility (keyboard) ─────────────────────────────────────────── */
+.textInput:focus-visible,
+.sendButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

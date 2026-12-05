@@ -32,3 +32,35 @@ export interface PreferencesRow {
   accent_color: AccentColor;
   updated_at: string;             // timestamptz, ISO 8601
 }
+
+// ── Module 2: AI types ────────────────────────────────────────────────────────
+
+/** A single turn in a conversational AI exchange. */
+export interface Message {
+  role: "user" | "assistant";
+  content: string;
+}
+
+/** The successful response shape returned by the ai-chat Edge Function. */
+export interface AIResponse {
+  reply: string;
+}
+
+/** Discriminated error kinds for AI service failures. */
+export enum AIErrorKind {
+  SessionExpired = "session_expired",
+  ServerError = "server_error",
+  NetworkError = "network_error",
+  Unexpected = "unexpected",
+}
+
+/** Typed error thrown by the AI service when a request fails. */
+export class AIError extends Error {
+  kind: AIErrorKind;
+
+  constructor(message: string, kind: AIErrorKind) {
+    super(message);
+    this.name = "AIError";
+    this.kind = kind;
+  }
+}

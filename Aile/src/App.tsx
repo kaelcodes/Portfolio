@@ -6,12 +6,13 @@ import { useAuth } from "./auth/AuthProvider";
 import { Login } from "./pages/Login";
 import { Tasks } from "./pages/Tasks";
 import { Preferences } from "./pages/Preferences";
+import { AIAssistant } from "./pages/AIAssistant";
 import { PreferencesProvider } from "./preferences/PreferencesProvider";
 import { AccessTest } from "./dev/AccessTest";
 // TEMPORARY dev-only service verification harness (not shipped in production).
 import { ServiceTest } from "./dev/ServiceTest";
 
-type View = "tasks" | "preferences";
+type View = "tasks" | "preferences" | "ai";
 
 export default function App() {
   const { session, loading, error, signOut } = useAuth();
@@ -54,6 +55,13 @@ export default function App() {
           >
             Preferences
           </button>
+          <button
+            onClick={() => setView("ai")}
+            className={`tab${view === "ai" ? " is-active" : ""}`}
+            aria-current={view === "ai" ? "page" : undefined}
+          >
+            AI Assistant
+          </button>
         </nav>
 
         <section className="container">
@@ -67,7 +75,7 @@ export default function App() {
             </p>
           )}
 
-          {view === "tasks" ? <Tasks /> : <Preferences />}
+          {view === "tasks" ? <Tasks /> : view === "ai" ? <AIAssistant /> : <Preferences />}
 
           {/* Dev-only diagnostics; stripped from production builds. */}
           {import.meta.env.DEV && <AccessTest />}
