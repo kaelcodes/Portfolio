@@ -39,11 +39,44 @@ export interface PreferencesRow {
 export interface Message {
   role: "user" | "assistant";
   content: string;
+  /**
+   * Present only on assistant messages that carry a destructive-action
+   * confirmation card (currently: delete_task). `content` stays empty for
+   * these; the card is rendered from `confirm`.
+   */
+  confirm?: {
+    taskId: string;
+    title: string;
+    state: "pending" | "confirmed" | "declined";
+  };
 }
 
-/** The successful response shape returned by the ai-chat Edge Function. */
+/** A tool operation Gemini requested (executed client-side, never by Gemini). */
+export interface AIFunctionCall {
+  name: string;
+  args: Record<string, unknown>;
+}
+
+/** One structured conversation turn exchanged with the ai-chat function. */
+export interface ChatTurn {
+  role: "user" | "model";
+  parts: ChatTurnPart[];
+}
+
+/** Parts of a structured turn: plain text, a tool request, or a tool result. */
+export type ChatTurnPart =
+  | { text: string }
+  | { functionCall: AIFunctionCall }
+  | { functionResponse: { name: string; response: Record<string, unknown> } };
+
+/**
+ * Response from the ai-chat Edge Function. Plain chat yields `{ reply }`.
+ * When Gemini wants a tool executed, `functionCall` is present instead
+ * (possibly with an optional interim `reply` text).
+ */
 export interface AIResponse {
-  reply: string;
+  reply?: string;
+  functionCall?: AIFunctionCall;
 }
 
 /** Discriminated error kinds for AI service failures. */
