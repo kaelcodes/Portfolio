@@ -590,11 +590,13 @@
 
     var orbit = document.createElement('div');
     orbit.className = 'cosmic-orbit';
-    var lanyard = document.createElement('div');
-    lanyard.className = 'id-lanyard';
+    var lanyard = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     var card = document.createElement('article');
     card.className = 'id-card';
+    card.tabIndex = 0;
+    card.setAttribute('aria-label', 'Developer ID card. Drag or use arrow keys to swing it. Press Escape to reset.');
     card.innerHTML =
+      '<i class="id-clasp" aria-hidden="true"></i><i class="id-slot" aria-hidden="true"></i>' +
       '<div class="id-card-top"><span>KAEL / DEVELOPER ID</span><i class="id-chip"></i></div>' +
       '<div class="id-portrait"><span class="id-monogram" aria-hidden="true">KB</span><img class="id-portrait-photo" src="assets/images/karl-burgos-holographic.webp" alt="Portrait of Karl Burgos" fetchpriority="high"><i class="id-scan"></i></div>' +
       '<h2 class="id-card-name">Karl Burgos</h2>' +
@@ -606,7 +608,7 @@
     });
     var hint = document.createElement('p');
     hint.className = 'cosmic-hint';
-    hint.textContent = 'Move your cursor to interact';
+    hint.textContent = 'Drag the ID card to swing it';
 
     if (eyebrow) copy.appendChild(eyebrow);
     copy.appendChild(name);
@@ -619,6 +621,7 @@
     hero.appendChild(copy);
     hero.appendChild(stage);
     home.insertBefore(hero, home.firstChild);
+    if (window.initIdLanyard) window.initIdLanyard(stage, card, lanyard);
 
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var ctx = canvas.getContext('2d');
@@ -656,23 +659,21 @@
       if (!reduced) frame = requestAnimationFrame(draw);
     }
 
-    function moveCard(event) {
+    function moveStars(event) {
       if (reduced || !card) return;
       var rect = stage.getBoundingClientRect();
       var x = (event.clientX - rect.left) / rect.width - .5;
       var y = (event.clientY - rect.top) / rect.height - .5;
-      card.style.transform = 'rotateY(' + (-13 + x * 24) + 'deg) rotateX(' + (5 - y * 20) + 'deg) translateZ(12px)';
       pointer.x = x;
       pointer.y = y;
     }
-    function resetCard() {
-      card.style.transform = '';
+    function resetStars() {
       pointer.x = 0;
       pointer.y = 0;
     }
 
-    stage.addEventListener('pointermove', moveCard);
-    stage.addEventListener('pointerleave', resetCard);
+    stage.addEventListener('pointermove', moveStars);
+    stage.addEventListener('pointerleave', resetStars);
     window.addEventListener('resize', resize, { passive: true });
     resize();
     if (!reduced && ctx) frame = requestAnimationFrame(draw);
