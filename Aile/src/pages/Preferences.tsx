@@ -7,6 +7,7 @@ import type { Priority, TaskStatus, AccentColor } from "../types";
 import { usePreferences } from "../preferences/PreferencesProvider";
 import { ACCENTS, ACCENT_HEX } from "../lib/accent";
 import { ThemeToggle } from "../theme/ThemeProvider";
+import { FontPicker } from "../theme/FontProvider";
 
 const PRIORITIES: Priority[] = ["low", "medium", "high"];
 const STATUSES: TaskStatus[] = ["todo", "in_progress", "done"];
@@ -58,6 +59,7 @@ export function Preferences() {
     <div className="card">
       <p className="card-title">Preferences</p>
       <ThemeToggle />
+      <FontPicker />
       {!hasRow && (
         <p className="msg msg-hint">
           No preferences saved yet — showing defaults. They are not stored until

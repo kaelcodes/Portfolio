@@ -1,0 +1,21 @@
+@import "@fontsource/comic-neue/latin-400.css";
+@import "@fontsource/comic-neue/latin-700.css";
+@import "@fontsource/tinos/latin-400.css";
+@import "@fontsource/tinos/latin-700.css";
+@import "@fontsource/lora/latin-400.css";
+@import "@fontsource/lora/latin-700.css";
+@import "@fontsource/nunito/latin-400.css";
+@import "@fontsource/nunito/latin-700.css";
+
+:root {
+  --font-system: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-comic: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive;
+  --font-times: "Times New Roman", Tinos, Times, serif;
+  --font-lora: Lora, Georgia, serif;
+  --font-nunito: Nunito, "Arial Rounded MT", sans-serif;
+}
+
+:root[data-font="comic"] { --font: var(--font-comic); }
+:root[data-font="times"] { --font: var(--font-times); }
+:root[data-font="lora"] { --font: var(--font-lora); }
+:root[data-font="nunito"] { --font: var(--font-nunito); }

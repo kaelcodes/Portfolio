@@ -6,6 +6,7 @@ import type { AccentColor, Priority, TaskStatus } from "../types";
 import type { CreateTaskInput, UpdateTaskPatch } from "../services/tasks";
 import type { PreferencesInput } from "../services/preferences";
 import { ThemeToggle } from "../theme/ThemeProvider";
+import { FontPicker } from "../theme/FontProvider";
 import {
   changeTask, emptyWorkspace, isWorkspaceEvent, makeTask, readWorkspace,
   saveWorkspace, type Workspace,
@@ -152,6 +153,7 @@ function LocalPreferences({ value, onSave }: {
     <form className="card" onSubmit={event => { event.preventDefault(); onSave(draft); }}>
       <p className="card-title">Preferences</p>
       <ThemeToggle />
+      <FontPicker />
       <div className="field">
         <label className="label" htmlFor="local-priority">Default priority</label>
         <select className="select" id="local-priority" value={draft.default_priority}
