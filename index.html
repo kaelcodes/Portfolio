@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/terminal.css">
+<link rel="stylesheet" href="assets/css/project-showcase.css">
 <style>
   :root{
     --ink:#14181b;
@@ -1228,45 +1229,86 @@
     </div>
   </section>
 
-  <!-- WORKS -->
+    <!-- WORKS -->
   <section id="works">
     <div class="section-head">
       <p class="eyebrow">Works</p>
-      <h2>Stuff I've built</h2>
+        <h2>Explore my projects</h2>
     </div>
 
-    <div class="work-item">
-      <span class="work-year">2024</span>
-      <div class="work-body">
-        <h3>NeighborNet</h3>
-        <p>A lightweight social network for connecting neighbors and building community.</p>
-        <div class="work-tags"><span>Figma</span><span>Bootstrap</span><span>MySQL</span></div>
+      <p class="showcase-intro">Open a live demo, explore the app, and browse the next project using the arrows or horizontal scroll.</p>
+      <div class="showcase-toolbar">
+        <span class="showcase-count" id="showcaseCount" aria-live="polite">Project 1 of 3</span>
+        <div class="showcase-actions">
+          <button class="showcase-control" id="showcasePrev" type="button" aria-label="Previous project" disabled>←</button>
+          <button class="showcase-control" id="showcaseNext" type="button" aria-label="Next project">→</button>
+        </div>
       </div>
-      <span class="work-link">Soon →</span>
-    </div>
-
-    <div class="work-item">
-      <span class="work-year">2025</span>
-      <div class="work-body">
-        <h3>SuperCalendar</h3>
-        <p>Offline-first calendar app for managing events and tasks without an internet connection. Complete with image, videos, and audio support.</p>
-        <div class="work-tags"><span>React</span><span>GoogleCalendar</span></div>
+      <div class="showcase-rail" id="showcaseRail" tabindex="0" aria-label="Project windows">
+        <article class="showcase-card" data-demo="assets/aile-mobile/index.html" data-name="Aile LifeSync">
+          <div class="window-bar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-label">Aile LifeSync · 2026</span>
+            <button class="window-expand" type="button" aria-label="Expand Aile LifeSync">Expand ↗</button>
+          </div>
+          <div class="demo-surface">
+            <div class="demo-placeholder">
+              <h3>Aile LifeSync</h3>
+              <p>Explore the live productivity app in this window.</p>
+              <button class="demo-start" type="button">Launch live demo</button>
+            </div>
+          </div>
+          <div class="showcase-info">
+            <h3>Aile LifeSync</h3>
+            <p>AI-assisted tasks, schedules, and reminders across desktop and web.</p>
+            <div class="work-tags"><span>React</span><span>TypeScript</span><span>Rust</span><span>SQLite</span><span>Gemini</span><span>Supabase</span></div>
+            <div class="showcase-actions">
+              <a class="showcase-action" href="assets/aile-mobile/index.html" target="_blank" rel="noopener noreferrer">Open demo ↗</a>
+              <a class="showcase-action" href="https://github.com/kaelcodes/Portfolio/tree/main/Aile" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="showcase-card" data-demo="https://kaelcodes.github.io/supercalendar/" data-name="SuperCalendar">
+          <div class="window-bar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-label">SuperCalendar · 2025</span>
+            <button class="window-expand" type="button" aria-label="Expand SuperCalendar">Expand ↗</button>
+          </div>
+          <div class="demo-surface">
+            <div class="demo-placeholder">
+              <h3>SuperCalendar</h3>
+              <p>Explore the calendar and its event tools.</p>
+              <button class="demo-start" type="button">Launch live demo</button>
+            </div>
+          </div>
+          <div class="showcase-info">
+            <h3>SuperCalendar</h3>
+            <p>An offline-first calendar for events and tasks with image, video, and audio support.</p>
+            <div class="work-tags"><span>React</span><span>GoogleCalendar</span></div>
+            <div class="showcase-actions">
+              <a class="showcase-action" href="https://kaelcodes.github.io/supercalendar/" target="_blank" rel="noopener noreferrer">Open app ↗</a>
+              <a class="showcase-action" href="https://github.com/kaelcodes/supercalendar" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="showcase-card" data-name="NeighborNet">
+          <div class="window-bar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-label">NeighborNet · 2024</span>
+          </div>
+          <div class="demo-surface">
+            <div class="demo-placeholder">
+              <h3>NeighborNet</h3>
+              <p>Community social network. An interactive demo is not available yet.</p>
+            </div>
+          </div>
+          <div class="showcase-info">
+            <h3>NeighborNet</h3>
+            <p>A lightweight social network for connecting neighbors and building community.</p>
+            <div class="work-tags"><span>Figma</span><span>Bootstrap</span><span>MySQL</span></div>
+          </div>
+        </article>
       </div>
-      <a href="https://kaelcodes.github.io/supercalendar/" class="work-link" target="_blank" rel="noopener noreferrer">View →</a>
-    </div>
-
-    <div class="work-item">
-      <span class="work-year">2026</span>
-      <div class="work-body">
-        <h3>Aile LifeSync</h3>
-        <p>A connected productivity ecosystem for managing tasks, schedules, and reminders across desktop and web, with AI assistance and cloud-backed synchronization.</p>
-        <div class="work-tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Tauri v2</span><span>Rust</span><span>SQLite</span><span>Gemini API</span><span>Supabase</span><span>PWA</span></div>
-      </div>
-      <div class="work-links">
-        <a href="https://github.com/kaelcodes" class="work-link" target="_blank" rel="noopener noreferrer">View →</a>
-        <a href="https://aile-psi.vercel.app/" class="work-link" target="_blank" rel="noopener noreferrer">Try →</a>
-      </div>
-    </div>
   </section>
 
   <!-- CONTACT -->
@@ -1762,6 +1804,7 @@
 </script>
 
 <script src="assets/js/terminal.js"></script>
+<script src="assets/js/project-showcase.js"></script>
 
 </body>
 </html>

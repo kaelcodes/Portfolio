@@ -449,6 +449,26 @@ body {
 }
 
 /* ── Responsive ───────────────────────────────────────────────────────── */
+.local-badge {
+  color: var(--text-muted);
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 4px 9px;
+}
+
+.local-container { display: grid; gap: var(--space-3); }
+.local-description { color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+.account-return {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
 @media (max-width: 560px) {
   .task-item {
     flex-direction: column;

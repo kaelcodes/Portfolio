@@ -159,9 +159,9 @@
 /* trigger / FAB button */
 #termTrigger {
   position  : fixed;
-  bottom    : 24px;
-  right     : 24px;
-  z-index   : 200;
+  bottom    : 20px !important;
+  right     : 116px !important;
+  z-index   : 201;
   background: var(--term-bg);
   border    : 1px solid var(--term-border);
   border-radius: 50%;
@@ -306,8 +306,8 @@
   }
 
   #termTrigger {
-    bottom: 16px;
-    right : 16px;
+    bottom: 16px !important;
+    right : 108px !important;
     width : 40px;
     height: 40px;
   }

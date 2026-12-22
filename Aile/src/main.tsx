@@ -1,22 +1,27 @@
-import { StrictMode } from "react";
+import { StrictMode, Suspense, lazy, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
-import App from "./App";
-import { AuthProvider } from "./auth/AuthProvider";
-import { getCachedAccent, applyAccent } from "./lib/accent";
-
-// Apply the cached accent synchronously before React mounts to prevent the
-// default-indigo flash on page reload for users with a custom accent saved.
-const cached = getCachedAccent();
-if (cached) applyAccent(cached);
+import { LocalApp } from "./local/LocalApp";
+import { WorkspaceBoundary } from "./local/WorkspaceBoundary";
 
 const rootEl = document.getElementById("root");
 if (!rootEl) throw new Error("Root element #root not found.");
 
+const CloudWorkspace = lazy(() => import("./local/CloudWorkspace"));
+
+function MobileEntry() {
+  const [cloud, setCloud] = useState(false);
+  return cloud ? (
+    <WorkspaceBoundary onBack={() => setCloud(false)}>
+      <Suspense fallback={<p className="msg msg-muted">Loading account workspace…</p>}>
+        <CloudWorkspace onBack={() => setCloud(false)} />
+      </Suspense>
+    </WorkspaceBoundary>
+  ) : <LocalApp onOpenAccount={() => setCloud(true)} />;
+}
+
 createRoot(rootEl).render(
   <StrictMode>
-    <AuthProvider>
-      <App />
-    </AuthProvider>
+    <MobileEntry />
   </StrictMode>
 );

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:portfolio": "tsc -b && vite build --base=./ --outDir ../assets/aile-mobile --emptyOutDir",
     "preview": "vite preview"
   },
   "dependencies": {
