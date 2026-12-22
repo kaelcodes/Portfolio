@@ -2,7 +2,6 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 
 const KEY = "aile-mobile-font-v1";
 const fonts = [
-  { id: "system", name: "System", family: "--font-system" },
   { id: "comic", name: "Comic Sans", family: "--font-comic" },
   { id: "times", name: "Times New Roman", family: "--font-times" },
   { id: "lora", name: "Lora", family: "--font-lora" },
@@ -13,9 +12,9 @@ type Font = typeof fonts[number]["id"];
 export function initialFont(): Font {
   try {
     const saved = window.localStorage.getItem(KEY);
-    return fonts.find(font => font.id === saved)?.id ?? "system";
+    return fonts.find(font => font.id === saved)?.id ?? "nunito";
   } catch {
-    return "system";
+    return "nunito";
   }
 }
 
@@ -57,18 +56,16 @@ export function FontPicker() {
   return (
     <fieldset className="font-picker">
       <legend>App font</legend>
-      <p className="theme-description">Choose a style to preview it throughout Aile.</p>
       <div className="font-options">
         {fonts.map(option => (
           <label key={option.id} className={`font-option${font === option.id ? " is-selected" : ""}`}
             style={{ fontFamily: `var(${option.family})` }}>
             <input type="radio" name="app-font" value={option.id} checked={font === option.id}
               onChange={() => chooseFont(option.id)} />
-            <span><strong>{option.name}</strong><small>Plan your day</small></span>
+            <strong>{option.name}</strong>
           </label>
         ))}
       </div>
-      <p className="theme-description">Comic Neue and Tinos are used when Comic Sans or Times New Roman are unavailable.</p>
     </fieldset>
   );
 }

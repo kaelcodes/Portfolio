@@ -1,15 +1,14 @@
-import type { AccentColor, Priority, TaskRow, TaskStatus } from "../types";
+import type { Priority, TaskRow, TaskStatus } from "../types";
 import type { CreateTaskInput, UpdateTaskPatch } from "../services/tasks";
-import type { PreferencesInput } from "../services/preferences";
+import { LOCAL_ACCENTS, type LocalPreferences } from "./accents";
 
 const KEY = "aile-mobile-local-workspace-v1";
 const priorities: Priority[] = ["low", "medium", "high"];
 const statuses: TaskStatus[] = ["todo", "in_progress", "done"];
-const accents: AccentColor[] = ["indigo", "emerald", "amber", "rose", "sky"];
 
 export interface Workspace {
   tasks: TaskRow[];
-  preferences: PreferencesInput;
+  preferences: LocalPreferences;
 }
 
 export function emptyWorkspace(): Workspace {
@@ -23,9 +22,9 @@ export function emptyWorkspace(): Workspace {
   };
 }
 
-function validPreferences(value: PreferencesInput): boolean {
+function validPreferences(value: LocalPreferences): boolean {
   return !!value && priorities.includes(value.default_priority) &&
-    statuses.includes(value.default_status) && accents.includes(value.accent_color);
+    statuses.includes(value.default_status) && LOCAL_ACCENTS.includes(value.accent_color);
 }
 
 export function readWorkspace(): Workspace {

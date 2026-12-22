@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 import { TaskForm } from "../components/TaskForm";
 import { TaskList } from "../components/TaskList";
-import { ACCENTS, ACCENT_HEX, applyAccent } from "../lib/accent";
-import type { AccentColor, Priority, TaskStatus } from "../types";
+import type { Priority, TaskStatus } from "../types";
 import type { CreateTaskInput, UpdateTaskPatch } from "../services/tasks";
-import type { PreferencesInput } from "../services/preferences";
+import { applyLocalAccent, LOCAL_ACCENTS, LOCAL_ACCENT_HEX, type LocalAccentColor, type LocalPreferences } from "./accents";
 import { ThemeToggle } from "../theme/ThemeProvider";
 import { FontPicker } from "../theme/FontProvider";
 import {
@@ -38,7 +37,7 @@ export function LocalApp({ onOpenAccount }: { onOpenAccount: () => void }) {
   const editing = data.tasks.find(t => t.id === editingId && !t.deleted_at) ?? null;
 
   useEffect(() => {
-    applyAccent(data.preferences.accent_color);
+    applyLocalAccent(data.preferences.accent_color);
   }, [data.preferences.accent_color]);
 
   useEffect(() => {
@@ -92,7 +91,7 @@ export function LocalApp({ onOpenAccount }: { onOpenAccount: () => void }) {
     }
   }
 
-  function savePreferences(preferences: PreferencesInput) {
+  function savePreferences(preferences: LocalPreferences) {
     commit(current => ({ ...current, preferences }), "Preferences saved.");
   }
 
@@ -144,8 +143,8 @@ export function LocalApp({ onOpenAccount }: { onOpenAccount: () => void }) {
 }
 
 function LocalPreferences({ value, onSave }: {
-  value: PreferencesInput;
-  onSave: (value: PreferencesInput) => void;
+  value: LocalPreferences;
+  onSave: (value: LocalPreferences) => void;
 }) {
   const [draft, setDraft] = useState(value);
   useEffect(() => setDraft(value), [value]);
@@ -169,11 +168,11 @@ function LocalPreferences({ value, onSave }: {
         </select>
       </div>
       <div className="field">
-        <span className="label">Accent color</span>
+        <span className="label">Accent color · {draft.accent_color}</span>
         <div className="swatches">
-          {ACCENTS.map((a: AccentColor) => (
+          {LOCAL_ACCENTS.map((a: LocalAccentColor) => (
             <button key={a} type="button" className={`swatch${draft.accent_color === a ? " is-selected" : ""}`}
-              style={{ background: ACCENT_HEX[a] }} aria-label={a} aria-pressed={draft.accent_color === a}
+              style={{ background: LOCAL_ACCENT_HEX[a] }} aria-label={a} title={a} aria-pressed={draft.accent_color === a}
               onClick={() => setDraft({ ...draft, accent_color: a })} />
           ))}
         </div>

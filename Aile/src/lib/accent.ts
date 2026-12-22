@@ -17,6 +17,8 @@ export const ACCENTS: AccentColor[] = ["indigo", "emerald", "amber", "rose", "sk
 /** Apply an accent to the document root as the `--accent` CSS variable. */
 export function applyAccent(accent: AccentColor): void {
   document.documentElement.style.setProperty("--accent", ACCENT_HEX[accent]);
+  document.documentElement.style.setProperty("--accent-contrast",
+    ["emerald", "amber", "sky"].includes(accent) ? "#10141c" : "#ffffff");
 }
 
 const CACHE_KEY = "aile-accent";
