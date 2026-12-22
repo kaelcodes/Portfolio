@@ -39,12 +39,12 @@
       desc  : 'Local-first desktop app that integrates Gemini API for task automation, scheduling, and analytics.',
       url   : 'https://github.com/kaelcodes',
     },
-    neighbornet: {
-      name  : 'NeighborNet',
-      year  : '2024',
-      stack : 'Figma · Bootstrap · MySQL',
-      desc  : 'Lightweight social network for connecting neighbours and building local community.',
-      url   : null,
+    stockpilot: {
+      name  : 'StockPilot',
+      year  : '2026',
+      stack : 'React · TypeScript · Vite · Local storage',
+      desc  : 'Inventory and sales dashboard with stock tracking, analytics, and CSV reports.',
+      url   : new URL('assets/stockpilot/index.html', document.baseURI).href,
     },
   };
 
@@ -110,10 +110,10 @@
         info('  whoami        Quick identity card'),
         blank(),
         info('  project <name>  Detail for a specific project'),
-        info('    names: supercalendar · ai-task-manager · neighbornet'),
+        info('    names: supercalendar · ai-task-manager · stockpilot'),
         blank(),
         info('  open <url|name>  Open a URL or named destination'),
-        info('    names: github · linkedin · email · supercalendar'),
+        info('    names: github · linkedin · email · supercalendar · stockpilot'),
         blank(),
         info('  history       Show command history'),
         info('  clear         Clear the terminal'),
@@ -251,6 +251,7 @@
       linkedin  : PROFILE.linkedin,
       email     : 'mailto:' + PROFILE.email,
       supercalendar: PROJECTS.supercalendar.url,
+      stockpilot: PROJECTS.stockpilot.url,
     };
 
     function cmdOpen(args) {
