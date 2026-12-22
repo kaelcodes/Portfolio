@@ -58,7 +58,7 @@
 
 .bubbleAssistant {
   align-self: flex-start;
-  background: #f2f4f7;
+  background: var(--surface-muted);
   color: var(--text);
   border-bottom-left-radius: var(--radius-sm);
 }
@@ -153,7 +153,7 @@
 }
 
 .markdown a {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: underline;
 }
 
@@ -183,7 +183,7 @@
   padding: 10px 12px;
   border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--danger) 6%, #f2f4f7);
+  background: color-mix(in srgb, var(--danger) 6%, var(--surface-muted));
 }
 
 .confirmText {
@@ -211,7 +211,7 @@
 }
 
 .confirmDeleteButton {
-  background: var(--danger, #dc2626);
+  background: var(--danger-solid);
   color: #fff;
 }
 
@@ -251,7 +251,7 @@
   align-items: center;
   gap: 5px;
   padding: 10px 14px;
-  background: #f2f4f7;
+  background: var(--surface-muted);
   border-radius: var(--radius-md);
   border-bottom-left-radius: var(--radius-sm);
 }

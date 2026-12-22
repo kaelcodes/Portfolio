@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import type { Priority, TaskStatus, AccentColor } from "../types";
 import { usePreferences } from "../preferences/PreferencesProvider";
 import { ACCENTS, ACCENT_HEX } from "../lib/accent";
+import { ThemeToggle } from "../theme/ThemeProvider";
 
 const PRIORITIES: Priority[] = ["low", "medium", "high"];
 const STATUSES: TaskStatus[] = ["todo", "in_progress", "done"];
@@ -56,6 +57,7 @@ export function Preferences() {
   return (
     <div className="card">
       <p className="card-title">Preferences</p>
+      <ThemeToggle />
       {!hasRow && (
         <p className="msg msg-hint">
           No preferences saved yet — showing defaults. They are not stored until

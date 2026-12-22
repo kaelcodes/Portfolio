@@ -3,9 +3,11 @@ import { createRoot } from "react-dom/client";
 import "./styles.css";
 import { LocalApp } from "./local/LocalApp";
 import { WorkspaceBoundary } from "./local/WorkspaceBoundary";
+import { applyTheme, initialTheme, ThemeProvider } from "./theme/ThemeProvider";
 
 const rootEl = document.getElementById("root");
 if (!rootEl) throw new Error("Root element #root not found.");
+applyTheme(initialTheme());
 
 const CloudWorkspace = lazy(() => import("./local/CloudWorkspace"));
 
@@ -22,6 +24,6 @@ function MobileEntry() {
 
 createRoot(rootEl).render(
   <StrictMode>
-    <MobileEntry />
+    <ThemeProvider><MobileEntry /></ThemeProvider>
   </StrictMode>
 );
