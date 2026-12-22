@@ -64,33 +64,39 @@
 
   cards.forEach(card => {
     const start = card.querySelector('.demo-start');
-    if (start) start.addEventListener('click', () => {
-      const surface = card.querySelector('.demo-surface');
-      if (surface.querySelector('iframe')) return;
-      const frame = document.createElement('iframe');
-      frame.title = card.dataset.name + ' live demo';
-      frame.src = card.dataset.demo;
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      surface.querySelector('.demo-placeholder').hidden = true;
-      surface.appendChild(frame);
-      const note = document.createElement('p');
-      note.className = 'window-note';
-      note.textContent = 'If the app does not appear, use Open app to visit it in a new tab.';
-      const actions = card.querySelector('.showcase-actions');
-      actions.after(note);
-      const stop = document.createElement('button');
-      stop.type = 'button';
-      stop.className = 'showcase-action';
-      stop.textContent = 'Close demo';
-      actions.appendChild(stop);
-      stop.addEventListener('click', () => {
-        frame.remove();
-        note.remove();
-        stop.remove();
-        surface.querySelector('.demo-placeholder').hidden = false;
-        start.focus();
-      });
-    });
+    if (start) {
+      const launchDemo = () => {
+        const surface = card.querySelector('.demo-surface');
+        if (surface.querySelector('iframe')) return;
+        const frame = document.createElement('iframe');
+        frame.title = card.dataset.name + ' live demo';
+        frame.loading = 'eager';
+        frame.src = card.dataset.demo;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        surface.querySelector('.demo-placeholder').hidden = true;
+        surface.appendChild(frame);
+        const note = document.createElement('p');
+        note.className = 'window-note';
+        note.textContent = 'If the app does not appear, use the link below to open it in a new tab.';
+        const actions = card.querySelector('.showcase-actions');
+        actions.after(note);
+        const stop = document.createElement('button');
+        stop.type = 'button';
+        stop.className = 'showcase-action';
+        stop.textContent = 'Close demo';
+        actions.appendChild(stop);
+        stop.addEventListener('click', () => {
+          frame.remove();
+          note.remove();
+          stop.remove();
+          surface.querySelector('.demo-placeholder').hidden = false;
+          start.textContent = 'Reopen demo';
+          start.focus();
+        });
+      };
+      start.addEventListener('click', launchDemo);
+      launchDemo();
+    }
     const expand = card.querySelector('.window-expand');
     if (!expand) return;
     expand.addEventListener('click', () => {
