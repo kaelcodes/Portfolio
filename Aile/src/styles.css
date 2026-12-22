@@ -495,12 +495,6 @@ body {
   border-bottom: 1px solid var(--border);
   cursor: pointer;
 }
-.theme-description {
-  display: block;
-  color: var(--text-muted);
-  font-size: 13px;
-  margin-top: var(--space-1);
-}
 .theme-switch {
   appearance: none;
   flex: 0 0 auto;

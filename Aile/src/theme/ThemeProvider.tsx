@@ -68,10 +68,7 @@ export function ThemeToggle() {
   const { theme, chooseTheme } = context;
   return (
     <label className="theme-setting">
-      <span>
-        <strong>Dark mode</strong>
-        <span className="theme-description">Changes the appearance on this device.</span>
-      </span>
+      <strong>Dark mode</strong>
       <input className="theme-switch" type="checkbox" role="switch" checked={theme === "dark"}
         onChange={event => chooseTheme(event.target.checked ? "dark" : "light")} />
     </label>

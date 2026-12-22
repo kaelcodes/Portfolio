@@ -98,8 +98,7 @@ export function Preferences() {
       </div>
 
       <div className="field">
-        <label className="label">Accent color</label>
-        <div className="swatches">
+        <div className="swatches" role="group" aria-label="Accent color">
           {ACCENTS.map((a) => (
             <button
               key={a}

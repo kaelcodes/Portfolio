@@ -111,7 +111,6 @@ export function LocalApp({ onOpenAccount }: { onOpenAccount: () => void }) {
         ))}
       </nav>
       <section className="container local-container">
-        <p className="local-description">No account needed. Your tasks and preferences are saved in this browser on this device.</p>
         {error && <p role="alert" className="msg msg-error">{error}</p>}
         {notice && <p role="status" className="msg msg-success">{notice}</p>}
         {view === "tasks" ? (
@@ -168,8 +167,7 @@ function LocalPreferences({ value, onSave }: {
         </select>
       </div>
       <div className="field">
-        <span className="label">Accent color · {draft.accent_color}</span>
-        <div className="swatches">
+        <div className="swatches" role="group" aria-label="Accent color">
           {LOCAL_ACCENTS.map((a: LocalAccentColor) => (
             <button key={a} type="button" className={`swatch${draft.accent_color === a ? " is-selected" : ""}`}
               style={{ background: LOCAL_ACCENT_HEX[a] }} aria-label={a} title={a} aria-pressed={draft.accent_color === a}
